@@ -42,7 +42,7 @@ h1, h2, h3, .pixel-font {
 
 a { color: inherit; }
 
-img { image-rendering: pixelated; }
+img, iframe { max-width: 100%; }
 
 /* ---------- Nav (sticky, wood panel) ---------- */
 #site-nav {
@@ -116,6 +116,7 @@ img { image-rendering: pixelated; }
 
 .scene {
   min-height: 100vh;
+  min-height: 100svh; /* avoids mobile browser chrome inflating 100vh */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,6 +168,43 @@ img { image-rendering: pixelated; }
 }
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
+/* ---------- Home: intro / about-me scene (the first thing visitors see) ---------- */
+.scene-intro { text-align: left; }
+.scene-inner-wide { max-width: 680px; }
+.scene-intro p {
+  font-size: clamp(17px, 2.6vw, 21px);
+  margin: 0 0 16px;
+}
+.scene-intro a { text-decoration: underline; }
+.intro-greet {
+  font-size: clamp(24px, 4.5vw, 32px);
+  margin-bottom: 6px;
+}
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 20px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+}
+.contact-row a {
+  background: var(--wood);
+  color: var(--cream);
+  border: 3px solid var(--soil);
+  box-shadow: 2px 2px 0 var(--soil);
+  padding: 8px 10px;
+  text-decoration: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.contact-row a:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--soil); }
+.intro-welcome {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  margin: 8px 0 28px;
+}
+.scene-intro .scroll-hint { text-align: center; }
+
 /* ---------- Floating music widget ---------- */
 .music-widget {
   position: fixed;
@@ -193,6 +231,7 @@ img { image-rendering: pixelated; }
 .music-panel {
   width: 280px;
   max-width: calc(100vw - 32px);
+  box-sizing: border-box;
   background: var(--cream);
   border: 5px solid var(--soil);
   box-shadow: inset 0 0 0 3px var(--wood), 4px 4px 0 rgba(0,0,0,0.2);
@@ -251,33 +290,20 @@ img { image-rendering: pixelated; }
 .post-content { margin: 0 0 14px; font-size: 19px; }
 .post-content p { margin: 0 0 12px; }
 
-/* ---------- About page ---------- */
-.about-grid {
-  display: flex;
-  gap: 26px;
-  flex-wrap: wrap;
-  align-items: flex-start;
-}
-.about-portrait {
-  width: 120px;
-  height: 120px;
-  flex: 0 0 120px;
-  background: var(--wood);
-  border: 5px solid var(--soil);
-  box-shadow: inset 0 0 0 3px var(--cream);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 28px;
-  color: var(--cream);
-}
-.about-body { flex: 1 1 320px; min-width: 0; font-size: 19px; }
-.about-body p { margin: 0 0 14px; }
-
 footer.site-footer {
   text-align: center;
   font-size: 14px;
   color: var(--soil);
   padding: 20px;
+}
+
+/* ---------- Small phone tightening ---------- */
+@media (max-width: 420px) {
+  .nav-inner { padding: 10px 14px; }
+  .nav-logo { font-size: 13px; }
+  .nav-link { font-size: 10px; padding: 7px 10px; }
+  body { font-size: 18px; }
+  .scene { padding: 32px 16px 100px; }
+  .page-wrap { padding: 40px 14px 90px; }
+  .music-widget { right: 10px; bottom: 10px; }
 }

@@ -7,7 +7,6 @@
   const NAV_LINKS = [
     { href: 'index.html', label: 'Home' },
     { href: 'posts.html', label: 'Posts' },
-    { href: 'about.html', label: 'About' },
   ];
 
   function currentPage() {

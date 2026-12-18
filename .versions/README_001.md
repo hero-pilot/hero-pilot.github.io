@@ -1,14 +1,13 @@
 # Bunker
 
-A small pixel-art blog with a day/night looping home page, a posts journal, and an about page — built as a plain static site (no build step, no backend) so it's ready for GitHub Pages.
+A small pixel-art blog with a day/night looping home page (which opens with an about-me intro) and a posts journal — built as a plain static site (no build step, no backend) so it's ready for GitHub Pages.
 
 ## File structure
 
 ```
 bunker-blog/
-├── index.html      ← Home (the looping scroll scenes)
+├── index.html      ← Home: intro/about-me scene first, then "Latest Entries" and a closing scene — loops seamlessly
 ├── posts.html      ← Journal list
-├── about.html      ← About page
 ├── css/style.css   ← All styling (palette + fonts are documented at the top)
 └── js/
     ├── site.js        ← Nav injection, floating music widget, infinite scroll, post rendering
@@ -41,13 +40,17 @@ Open `js/posts-data.js` and add a new object to the **top** of the `POSTS` array
 
 Commit and push — no build step needed.
 
+## Editing the intro (about-me) content
+
+It lives directly in `index.html`, inside the first `<section class="scene scene-dawn scene-intro">` block — just edit the paragraphs and links there.
+
 ## Swapping the floating music player
 
 The embed lives in `js/site.js`, inside `injectMusicWidget()`. Replace the `iframe`'s `src` with any SoundCloud or Spotify embed URL to change the track — it'll keep floating bottom-right across every page.
 
 ## Filling in placeholder text
 
-Every `[bracketed line]` in `index.html`, `about.html`, and the sample posts in `posts-data.js` is a placeholder — search for `[` to find them all and swap in your own words.
+Any `[bracketed line]` still left in `index.html` and the sample posts in `posts-data.js` is a placeholder — search for `[` to find them all and swap in your own words.
 
 ## Customizing the look
 
